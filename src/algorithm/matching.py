@@ -28,7 +28,5 @@ def greedy_matching(odd_vertices, dist):
         unmatched.remove(best)
         # save the pair
         matching.append((u, best))
-        print(f"  Valittu pari: solmu {u} ↔ solmu {best} (etäisyys: {dist[u][best]:.1f})")
-        print(f"  Jäljellä parittomia: {unmatched}")
 
     return matching

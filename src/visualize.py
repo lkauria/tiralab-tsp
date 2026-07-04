@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 
 
 TOTAL_STEPS = 5
-MANUAL = False  # set True to step through images manually by closing each window
+MANUAL = True  # set True to step through images manually by closing each window
 
 STEP_TITLES = {
     1: "Syöte",

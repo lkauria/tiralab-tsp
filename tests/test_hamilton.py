@@ -19,7 +19,7 @@ class TestHamiltonianCircuit(unittest.TestCase):
         tour = hamiltonian_circuit(circuit, dist)
         self.assertEqual(sorted(tour[:-1]), [0, 1, 2, 3])
 
-    def test_tour_length_is_n_plus_one(self):
+    def test_tour_has_n_plus_one_entries(self):
         # 4 nodes -> tour has 5 entries (last = first)
         circuit = [0, 1, 2, 0, 3, 0]
         dist = [

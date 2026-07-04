@@ -17,12 +17,4 @@ def build_multigraph(mst, matching, dist):
         multigraph[u].append((v, dist[u][v]))
         multigraph[v].append((u, dist[u][v]))
 
-    _print_multigraph(multigraph)
     return multigraph
-
-
-def _print_multigraph(multigraph):
-    print("\nMultigraafi (vierekkäisyyslista):")
-    for i, neighbors in enumerate(multigraph):
-        naapurit = ", ".join(f"{j} (paino: {w:.1f})" for j, w in neighbors)
-        print(f"  solmu {i}: [{naapurit}]")

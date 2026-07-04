@@ -34,16 +34,7 @@ def prim_mst(dist):
                 min_edge_cost[v] = dist[u][v]
                 parent[v] = u
 
-    mst = _build_adjacency_list(parent, dist, n)
-    _print_mst(mst)
-    return mst
-
-
-def _print_mst(mst):
-    print("\nMST vierekkäisyyslista:")
-    for i, neighbors in enumerate(mst):
-        naapurit = ", ".join(f"{j} (paino: {w:.1f})" for j, w in neighbors)
-        print(f"  solmu {i}: [{naapurit}]")
+    return _build_adjacency_list(parent, dist, n)
 
 
 def _pick_min(cost, in_tree, n):
@@ -53,9 +44,7 @@ def _pick_min(cost, in_tree, n):
         if not in_tree[i]:
             # accept the first candidate unconditionally, then keep the cheaper one
             if best == -1 or cost[i] < cost[best]:
-                print(f"  solmu {i} halvempi (hinta: {cost[i]:.1f}), aiempi paras: solmu {best}")
                 best = i
-    print(f"  valitaan solmu {best} puuhun")
     return best
 
 
