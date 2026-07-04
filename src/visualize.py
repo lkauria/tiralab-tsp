@@ -41,13 +41,14 @@ class Visualizer:
         self.nodes = nodes
         self.crs = crs
 
-    def draw(self, step, edges=None, highlight_edges=None):
+    def draw(self, step, edges=None, highlight_edges=None, info_text=None):
         """
         Draw one step of the algorithm.
 
         step: int 1-5 for a numbered step, or "done" for the final Valmis! view
         edges: list of (i, j) index pairs to draw as lines
         highlight_edges: list of (i, j) pairs drawn in crimson (e.g. matching edges)
+        info_text: optional string shown as a text box in the top-left corner
         """
         fig, ax = plt.subplots(figsize=(7, 7))
         ax.set_aspect("equal")
@@ -63,6 +64,13 @@ class Visualizer:
             ax.annotate(
                 self.crs, xy=(0.01, 0.01), xycoords="axes fraction",
                 fontsize=8, color="gray"
+            )
+
+        if info_text:
+            ax.text(
+                0.01, 0.99, info_text,
+                transform=ax.transAxes, fontsize=9, verticalalignment="top",
+                bbox={"boxstyle": "round", "facecolor": "lightyellow", "alpha": 0.8},
             )
 
         if edges:

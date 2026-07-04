@@ -29,8 +29,6 @@ nodes_finland = [
     (287372, 6969078),  # 15 Seinäjoki
     (443493, 7376218),  # 16 Rovaniemi
     (514285, 6839676),  # 17 Mikkeli
-    (496701, 6703757),  # 18 Kotka
-    (286704, 6699998),  # 19 Salo
 ]
 
 # 100 largest US cities in Web Mercator (EPSG:3857), unit: meters
