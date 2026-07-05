@@ -1,5 +1,11 @@
 # Käyttöohje
 
+Ohjelma ratkaisee kauppamatkustajan ongelman (TSP) Christofidesin approksimaatioalgoritmilla. Syötteenä on joukko pisteitä koordinaatteina, ja ohjelma etsii lyhimmän reitin, joka käy jokaisessa pisteessä tasan kerran ja palaa lähtöpisteeseen. Jokainen algoritmin vaihe näytetään erikseen visualisoituna.
+
+## Asennus
+
+Asenna ohjelma README.md:n ohjeiden mukaisesti ennen käyttöä.
+
 ## Ohjelman suorittaminen
 
 ```bash

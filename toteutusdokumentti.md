@@ -13,6 +13,10 @@ src/algorithm/
 - `euler.py`: luo Euler-kierroksen
 - `hamilton.py`: muodostaa Hamiltonin kierroksen
 
+Vertailua varten on erillinen tiedosto:
+
+- `exact.py`: kutsuu python-tsp-valmiskirjaston Held-Karp -toteutusta eksaktin optimaalisen reitin laskemiseen. Tämä ei ole osa Christofidesin algoritmia.
+
 src/
 
 - `visualize.py`: piirtää havainnoillistavat kuvat
@@ -38,7 +42,7 @@ Käytetään Primin algoritmia. Se rakentaa puun käymällä solmuja läpi yksi 
 
 Katsotaan mitkä solmut ovat yhteydessä parittomaan määrään muita solmuja. Näitä solmuja täytyy olla aina parillinen määrä (matemaattinen fakta).
 
-**3. Täydellinen paritus (matching)**
+**3. Ahne paritus (matching)**
 
 Paritetaan parittomien solmujen joukko. Käytetään ahnetta algoritmia: valitaan toistuvasti lähimpien parittomien solmujen pari. Tulos ei ole optimaalinen, mutta riittävä approksimaatioon.
 
@@ -54,6 +58,10 @@ Käytetään Hierholzerin algoritmia. Se kulkee multigraafin kaaret läpi niin, 
 
 Käydään Euler-kierros läpi ja jätetään pois solmut, jotka on jo vierailtu. Tuloksena on lyhyempi reitti, joka käy jokaisessa solmussa kerran.
 
+**7. Vertailu eksaktiin (pienillä syötteillä)**
+
+Jos solmuja on enintään 18, lasketaan optimaalinen reitti Held-Karpin algoritmilla (python-tsp-kirjasto). Viimeisessä visualisoinnissa näytetään Christofidesin tulos, optimaalinen tulos ja niiden suhde.
+
 ---
 
 ### Aika- ja tilavaativuudet
@@ -65,12 +73,17 @@ Käydään Euler-kierros läpi ja jätetään pois solmut, jotka on jo vierailtu
 | Parittomien etsintä        | O(n)          |
 | Ahne paritus               | O(n²)         |
 | Multigraafin rakentaminen  | O(n)          |
-| Euler-kierros (Hierholzer) | O(n)          |
+| Euler-kierros (Hierholzer) | O(E)          |
 | Hamiltonin kierros         | O(n)          |
+| Held-Karp (eksakti)        | O(n² · 2ⁿ)   |
 
-Koko algoritmin aikavaativuus on O(n²), koska etäisyysmatriisi ja Primin algoritmi dominoivat.
+Euler-kierroksen aikavaativuus on O(E), missä E on kaarien määrä. Multigraafissa on MST:n n-1 kaarta ja parituksen enintään n/2 kaarta, joten E = O(n) ja vaativuus on käytännössä O(n).
+
+Koko algoritmin aikavaativuus on O(n²), koska etäisyysmatriisi ja Primin algoritmi dominoivat. Held-Karp on eksponentiaalinen, joten sitä käytetään vain pienillä syötteillä (enintään 18 solmua) vertailun vuoksi.
 
 Tilavaativuus on O(n²) etäisyysmatriisin takia.
+
+Christofides takaa, että löydetty reitti on enintään 1,5-kertainen optimaaliseen nähden.
 
 ---
 
@@ -83,7 +96,7 @@ Tilavaativuus on O(n²) etäisyysmatriisin takia.
 
 ### Tekoälyn käyttö
 
-Työssä on käytetty Claude-kielimallia (Anthropic) koodin kirjoittamisessa, parantamisessa ja debuggaamisessa. Vaikka koodi on kirjoitettu itse, suuri osa Christofidesin toteutuksesta pohjaa tekoälyn antamiin ratkaisuehdotuksiin, joita on lähdetty hiomaan. Malli on myös auttanut visualisoinnissa ja algoritmien rakenteen selittämisessä. Kaikki koodi on kuitenkin kirjoitettu ja ymmärretty itse, vaikka tekoäly olisi sitä on ehdottanutkin.
+Työssä on käytetty Claude-kielimallia (Anthropic) koodin kirjoittamisessa, parantamisessa ja debuggaamisessa. Vaikka koodi on kirjoitettu itse, suuri osa Christofidesin toteutuksesta pohjaa tekoälyn antamiin ratkaisuehdotuksiin, joita on lähdetty hiomaan. Malli on myös auttanut visualisoinnissa ja algoritmien rakenteen selittämisessä. Kaikki koodi on kuitenkin kirjoitettu ja ymmärretty itse, vaikka tekoäly olisi sitä ehdottanutkin.
 
 Testidata on luotu Claudella.
 
