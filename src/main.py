@@ -22,6 +22,7 @@ if len(nodes) <= EXACT_NODE_LIMIT:
     )
     exact_thread.start()
 
+# Christofides algorithm    
 mst = prim_mst(dist)
 odd = odd_degree_vertices(mst)
 matching = greedy_matching(odd, dist)
@@ -40,6 +41,7 @@ vis.draw(5, edges=vis.circuit_edges(tour))                      # step 5: Hamilt
 
 christofides_cost = sum(dist[tour[i]][tour[i + 1]] for i in range(len(tour) - 1))
 
+# Compare Christofides cost to exact Held-Karp cost if available
 if len(nodes) <= EXACT_NODE_LIMIT:
     exact_thread.join()
     exact_cost = exact_result["cost"]
