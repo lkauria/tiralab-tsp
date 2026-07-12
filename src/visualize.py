@@ -3,7 +3,7 @@ import matplotlib.pyplot as plt
 
 
 TOTAL_STEPS = 5
-MANUAL = True  # set True to step through images manually by closing each window
+MANUAL = False  # set True to step through images manually by closing each window
 
 STEP_TITLES = {
     1: "Syöte",
@@ -85,7 +85,7 @@ class Visualizer:
         if step == "done" or MANUAL:
             plt.show()
         else:
-            plt.pause(2)
+            plt.pause(3)
             plt.close()
 
     @staticmethod
