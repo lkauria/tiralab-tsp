@@ -25,6 +25,7 @@ src/
 tests/
 
 - noudattavat algoritmien tiedostonimiä
+- `test_christofides.py`: end-to-end-testit koko putkelle satunnaisverkoilla
 
 ---
 
@@ -44,7 +45,9 @@ Katsotaan mitkä solmut ovat yhteydessä parittomaan määrään muita solmuja. 
 
 **3. Ahne paritus (matching)**
 
-Paritetaan parittomien solmujen joukko. Käytetään ahnetta algoritmia: valitaan toistuvasti lähimpien parittomien solmujen pari. Tulos ei ole optimaalinen, mutta riittävä approksimaatioon.
+Paritetaan parittomien solmujen joukko. Käytetään ahnetta algoritmia: valitaan toistuvasti lähimpien parittomien solmujen pari. Tulos ei ole optimaalinen.
+
+Huom: Christofidesin 1,5-approksimaatiotakuu pätee vain minimipainoisella täydellisellä parituksella (Edmondsin blossom). Tässä käytetty ahne paritus ei takaa 1,5-rajaa, joten toteutus on ilman tätä takuuta oleva heuristiikka. Käytännössä tulos on silti yleensä lähellä optimia.
 
 **4. Multigraafi**
 
@@ -60,7 +63,9 @@ Käydään Euler-kierros läpi ja jätetään pois solmut, jotka on jo vierailtu
 
 **7. Vertailu eksaktiin (pienillä syötteillä)**
 
-Jos solmuja on enintään 18, lasketaan optimaalinen reitti Held-Karpin algoritmilla (python-tsp-kirjasto). Viimeisessä visualisoinnissa näytetään Christofidesin tulos, optimaalinen tulos ja niiden suhde.
+Jos solmuja on enintään 18, lasketaan optimaalinen reitti Held-Karpin algoritmilla (python-tsp-kirjasto). Held-Karp käynnistetään omassa taustasäikeessään heti alussa, jotta se ehtii laskea samaan aikaan kun käyttäjä katselee Christofidesin vaiheita. Viimeisessä visualisoinnissa näytetään Christofidesin tulos, optimaalinen tulos ja niiden suhde.
+
+Sama vertailu on automatisoitu myös testeissä, ks. testausdokumentti.md.
 
 ---
 
@@ -83,7 +88,7 @@ Koko algoritmin aikavaativuus on O(n²), koska etäisyysmatriisi ja Primin algor
 
 Tilavaativuus on O(n²) etäisyysmatriisin takia.
 
-Christofides takaa, että löydetty reitti on enintään 1,5-kertainen optimaaliseen nähden.
+Minimipainoisella täydellisellä parituksella Christofides takaisi, että löydetty reitti on enintään 1,5-kertainen optimaaliseen nähden. Tässä toteutuksessa käytetään kuitenkin ahnetta paritusta, joten tämä takuu ei päde (ks. vaihe 3 ja puutteet).
 
 ---
 

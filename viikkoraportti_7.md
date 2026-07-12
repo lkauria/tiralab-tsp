@@ -2,7 +2,7 @@
 
 ## Mitä olen tehnyt tällä viikolla?
 
-Olen käynyt läpi koodia ja valmistautunut demoon. Olen jatkanut testien tekemistä ja dokumentaation täsmentämistä. Tein vertailun eksaktiin TSP -ratkaisuun ja Christofidesin ratkaisuun, viimeisessä visualisoinnissa on suhdeluku näytetty. Ohjaajan kanssa testaukseen liittyvä zoom.
+Olen käynyt läpi koodia ja valmistautunut demoon. Olen jatkanut testien tekemistä ja dokumentaation täsmentämistä. Tein vertailun eksaktiin TSP -ratkaisuun ja Christofidesin ratkaisuun, viimeisessä visualisoinnissa on suhdeluku näytetty. Ohjaajan kanssa testaukseen liittyvä zoom. Lisäsin myös end-to-end-testit, jotka ajavat koko Christofides-putken 100 satunnaisesti generoidulla verkolla, sekä 10 satunnaisverkon vertailun eksaktiin Held-Karp-ratkaisuun.
 
 ## Miten ohjelma on edistynyt?
 
@@ -18,11 +18,11 @@ random-testien luonti järkeviksi.
 
 ## Mitä teen seuraavaksi?
 
-Loppupalautus niin, että edes osassa yksikkötesteissä on random verkolla testausta.
+Loppupalautus.
 
 ## Käytetty aika
 
-15 tuntia (arvio konservatiivinen)
+25 tuntia
 
 ## Tuntiseuranta
 
@@ -34,5 +34,5 @@ Loppupalautus niin, että edes osassa yksikkötesteissä on random verkolla test
 | 4      | 20     |
 | 5      | 17     |
 | 6      | 19     |
-| 7      | 15     |
-| Yht.   | 112    |
+| 7      | 25     |
+| Yht.   | 122    |
