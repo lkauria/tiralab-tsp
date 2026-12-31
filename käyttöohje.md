@@ -19,7 +19,7 @@ Ohjelma ajaa Christofidesin algoritmin valitulle dataseteille ja näyttää joka
 Vaihda datasetti tiedostossa `src/data/nodes.py` muuttamalla `DATASET`-muuttujaa:
 
 ```python
-DATASET = "finland"  # 20 Suomen suurinta kaupunkia
+DATASET = "finland"  # 18 Suomen suurinta kaupunkia
 DATASET = "usa"      # 100 Yhdysvaltain suurinta kaupunkia
 DATASET = "own"      # oma datasetti
 ```
