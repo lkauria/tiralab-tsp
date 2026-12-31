@@ -1,80 +1,82 @@
-# tiralab-tsp
+# Travelling salesman problem solver
 
-Christofidesin approksimaatioalgoritmin toteutus kauppamatkustajan ongelmaan (TSP).
+A Python program that finds a short round trip through a set of points. It follows the structure of the Christofides algorithm and visualizes each step. I built it for an algorithms course at the University of Helsinki.
 
-## Vaatimukset
+![Route through 18 Finnish cities](images/route-finland.png)
 
-- Python 3.8+
-- matplotlib
+With 18 Finnish cities, the route is 2,276 km as straight-line distances. That is 1.5% longer than the exact optimum of 2,241 km.
 
-## Asennus ja käynnistys
+## How it works
+
+1. **Distance matrix:** Euclidean distances between all points
+2. **Minimum spanning tree:** Prim's algorithm
+3. **Matching:** pairs the vertices that have an odd degree in the tree
+4. **Eulerian circuit:** Hierholzer's algorithm on the combined tree and matching
+5. **Hamiltonian circuit:** skips the points that have already been visited
+
+For inputs of up to 18 points, the program also computes the exact optimum with the Held-Karp algorithm from the `python-tsp` library and shows how close the heuristic came.
+
+### Difference from the original Christofides algorithm
+
+Christofides guarantees a route at most 1.5 times the optimal length, but only with a minimum-weight perfect matching. This program uses a simpler greedy matching: it takes the next unmatched vertex and pairs it with the nearest one left. The result is a heuristic without the 1.5 guarantee. Implementing Edmonds' blossom algorithm for the matching would restore it.
+
+## Getting started
+
+Tested with Python 3.13.
 
 ```bash
-# Kloonaa repositorio
 git clone https://github.com/lkauria/tiralab-tsp.git
 cd tiralab-tsp
 
-# Luo virtuaaliympäristö ja aktivoi se
 python3 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
 
-# Asenna riippuvuudet
-pip install matplotlib pylint
-
-# Aja ohjelma
+pip install matplotlib python-tsp pytest pylint
 python src/main.py
 ```
 
-## Datasetti
+Each step is shown for three seconds, and the final result stays open. To move through the steps at your own pace, set `MANUAL = True` in `src/visualize.py`. The labels in the figures are in Finnish.
 
-Vaihda datasetti tiedostossa `src/data/nodes.py` muuttamalla yläosan `DATASET`-muuttujaa:
+## Datasets
+
+Choose the dataset at the top of `src/data/nodes.py`:
 
 ```python
-DATASET = "finland"  # 20 largest cities in Finland
-DATASET = "usa"      # 100 largest cities in the US
-DATASET = "own"      # your own dataset
+DATASET = "finland"  # 18 Finnish cities (EPSG:3067)
+DATASET = "usa"      # 100 US cities (EPSG:3857)
+DATASET = "own"      # your own points
 ```
 
-### Oman datasettin lisääminen
-
-Koordinaatit täytyy olla valmiiksi muunnettu, ohjelma ei tee koordinaattimuunnoksia. Lisää pisteet `nodes_own`-listaan `src/data/nodes.py`:ssä `(x, y)` -koordinaatteina:
+To use your own points, add them to `nodes_own` as projected `(x, y)` coordinates. The program does not convert coordinates.
 
 ```python
 nodes_own = [
-    (123456, 654321),
-    (234567, 765432),
-    ...
+    (385700, 6672127),
+    (328105, 6822741),
+    (427883, 7210442),
 ]
 ```
 
-Jos data on EPSG-koordinaatistossa, vaihda `CRS`-arvo tiedoston lopussa oikeaan:
+Then set `CRS` for the `"own"` dataset at the end of the file, or use `CRS = None` if you don't know the coordinate system.
 
-```python
-if DATASET == "own":
-    nodes = nodes_own
-    CRS = "EPSG:xxxx"  # replace with the correct coordinate system
-```
-
-Jos koordinaatisto ei ole tiedossa, aseta `CRS = None`.
-
-## Visualisointi
-
-Ohjelma näyttää algoritmin vaiheet automaattisesti, yksi kuva kerrallaan. Jos haluat tarkastella jokaista kuvaa rauhassa, aseta `src/visualize.py`:ssä:
-
-```python
-MANUAL = True
-```
-
-Tällöin jokainen kuva jää auki, kunnes suljet ikkunan itse.
-
-## Testien ajo
+## Tests
 
 ```bash
 python -m pytest tests/ -v
-```
-
-## Koodin laadun tarkistus
-
-```bash
 pylint src/
 ```
+
+The 24 tests cover each algorithm module and the whole pipeline. The pipeline is run on 100 random graphs to check that every route is valid, and on 10 small graphs to compare the result with the exact optimum.
+
+## Documentation
+
+The course documentation is in Finnish:
+
+- [User guide](k%C3%A4ytt%C3%B6ohje.md)
+- [Specification](maarittelydokumentti.md)
+- [Implementation](toteutusdokumentti.md)
+- [Testing](testausdokumentti.md)
+
+## Use of AI
+
+I used Claude to help write, improve and debug the code, to build the visualization and to create the test data. The [implementation document](toteutusdokumentti.md) describes this in more detail.
